@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Учебный адаптивный веб-плакат Home Buddy">
+  <title>Home Buddy — каждому стулу нужна пара</title>
+  <link rel="icon" href="images/home-buddy-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="poster">
+
+    <!-- ШАПКА: логотип, угловые украшения и полоса-орнамент -->
+    <header class="hero">
+      <img class="corner corner--left" src="images/corner-left.png" alt="" aria-hidden="true">
+      <img class="corner corner--right" src="images/corner-right.png" alt="" aria-hidden="true">
+
+      <div class="hero__inner">
+        <h1 class="hero__logo">
+          <img src="images/home-buddy-logo.png" alt="Home Buddy">
+        </h1>
+      </div>
+
+              <img src="images/pattern.png" alt="">
+      </div>
+      <div class="hero__bottom" aria-hidden="true"></div>
+    </header>
+
+    <main>
+
+      <!-- СЕКЦИЯ 1: три последовательных состояния коробки -->
+      <section class="boxes" aria-label="Распаковка стульев">
+        <div class="boxes__list">
+
+          <div class="box-card">
+            <img
+              class="box-card__image box-card__image--empty"
+              src="images/box-empty.png"
+              alt="Закрытая коробка">
+          </div>
+
+          <div class="box-card">
+            <img
+              class="box-card__image box-card__image--open"
+              src="images/box-open.png"
+              alt="Открытая пустая коробка">
+          </div>
+
+          <div class="box-card">
+            <img
+              class="box-card__image box-card__image--full"
+              src="images/box-full.png"
+              alt="Коробка, из которой появляются стулья">
+          </div>
+
+        </div>
+      </section>
+
+      <!-- СЕКЦИЯ 2: карточки мебели -->
+      <section class="neighbours" aria-label="Персонажи">
+        <div class="profile-list">
+
+          <article class="profile profile--marina">
+            <div class="profile__picture profile__picture--marina">
+              <img src="images/chair-marina.png" alt="Красное кресло Марины">
+            </div>
+            <div class="profile__text">
+              <h2>Марина, 30 лет</h2>
+              <p>Ищу соседку к себе в гостиную. Люблю слушать джаз по вечерам и играть в шахматы.</p>
+            </div>
+          </article>
+
+          <article class="profile profile--vasiliy">
+            <div class="profile__picture profile__picture--vasiliy">
+              <img src="images/chair-vasiliy.png" alt="Оливковый стул Василия">
+            </div>
+            <div class="profile__text">
+              <h2>Василий, 23 года</h2>
+              <p>Люблю проводить время на кухне. Ищу друга, с кем я смогу пить чай по вечерам.</p>
+            </div>
+          </article>
+
+          <article class="profile profile--nastya">
+            <div class="profile__picture profile__picture--nastya">
+              <img src="images/chair-nastya.png" alt="Оранжевый стул Насти">
+            </div>
+            <div class="profile__text">
+              <h2>Настя, 20 лет</h2>
+              <p>Хочу найти того, с кем можно будет покататься на скейте или самокате.</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- СЕКЦИЯ 3: две большие иллюстрации -->
+      <section class="chairs" aria-label="Стулья ищут свою пару">
+        <div class="chairs__panel chairs__panel--left">
+          <img src="images/chairs-left.png" alt="Светлый стул, подвешенный на двух веревках">
+        </div>
+        <div class="chairs__panel chairs__panel--right">
+          <img src="images/chairs-right.png" alt="Красный стул и контур второго стула">
+        </div>
+      </section>
+
+      <!-- Статичная надпись. Позже здесь появится CSS-анимация бегущей строки -->
+      <div class="slogan" aria-label="Every chair needs a pair — каждому стулу нужна пара">
+        <p aria-hidden="true">
+          EVERY CHAIR NEEDS A PAIR&nbsp;&nbsp; EVERY CHAIR NEEDS A PAIR&nbsp;&nbsp;
+          EVERY CHAIR NEEDS A PAIR&nbsp;&nbsp; EVERY CHAIR NEEDS A PAIR
+        </p>
+      </div>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="credits">
+          <p>БД3266С</p>
+          <p>Студент: Татаринцева Мария</p>
+          <p>Куратор: Сергей Гриднев</p>
+        </div>
+
+        <img
+          class="footer__school-logo"
+          src="images/hse-school-logo.png"
+          alt="HSE Art and Design School">
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,454 @@
+/* =========================================================
+   1. ЦВЕТА И ОСНОВНЫЕ НАСТРОЙКИ
+   ========================================================= */
+
+:root {
+  --cream: #ffd7ac;
+  --rust: #af431d;
+  --brown: #67472a;
+  --olive: #8b8635;
+  --dark-green: #8b8419;
+  --light-green: #bab335;
+  --card-green: #9f9936;
+  --orange: #ff9e47;
+  --peach: #ffc98e;
+  --marina-picture: #d96f4a;
+}
+
+
+/*
+@font-face {
+  font-family: "My Poster Font";
+  src: url("../fonts/my-font.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--rust);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* После подключения своего шрифта замените строку выше, например:
+   font-family: "My Poster Font", Georgia, serif; */
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.poster {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* =========================================================
+   2. ШАПКА
+   Высоты указаны в процентах от исходных размеров макета в фигме.
+   ========================================================= */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 640 / 470;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero__inner {
+  height: 68.7234%;
+  padding-top: 9.0625%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.hero__logo {
+  position: relative;
+  z-index: 1;
+  width: 36.71875%;
+}
+
+.hero__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.corner {
+  position: absolute;
+  top: 0;
+  width: 22.65625%;
+  height: auto;
+}
+
+.corner--left {
+  left: 0;
+}
+
+.corner--right {
+  right: 0;
+}
+
+.pattern {
+  height: 17.87234%;
+}
+
+.pattern img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero__bottom {
+  flex: 1;
+}
+
+/* =========================================================
+   3. КОРОБКИ — мобильная версия
+   ========================================================= */
+
+.boxes {
+  padding: 24px 0;
+  background: var(--olive);
+}
+
+.boxes__list {
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.box-card {
+  height: 240px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--card-green);
+}
+
+/* Высота auto не дает растянуть картинки по вертикали */
+.box-card__image {
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.box-card__image--empty {
+  width: 60%;
+}
+
+.box-card__image--open {
+  width: 80%;
+}
+
+.box-card__image--full {
+  width: 80%;
+}
+
+/* =========================================================
+   4. КАРТОЧКИ — мобильная версия
+   ========================================================= */
+
+.neighbours {
+  padding: 48px 0;
+  background: var(--brown);
+}
+
+.profile-list {
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.profile {
+  width: min(100%, 320px);
+  padding: 12px 12px 22px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  color: var(--cream);
+}
+
+.profile--marina {
+  background: var(--rust);
+}
+
+.profile--vasiliy {
+  background: var(--dark-green);
+}
+
+.profile--nastya {
+  background: var(--orange);
+}
+
+.profile__picture {
+  width: 100%;
+  height: 180px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.profile__picture--marina {
+  background: var(--marina-picture);
+}
+
+.profile__picture--vasiliy {
+  background: var(--light-green);
+}
+
+.profile__picture--nastya {
+  background: var(--peach);
+}
+
+
+.profile__picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.profile__text {
+  padding: 12px 4px 0;
+}
+
+.profile__text h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.profile__text p {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+/* =========================================================
+   5. БОЛЬШИЕ ИЛЛЮСТРАЦИИ
+   Соотношение сторон повторяет макет: 640 × 288.
+   ========================================================= */
+
+.chairs {
+  display: flex;
+  aspect-ratio: 640 / 288;
+}
+
+.chairs__panel {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.chairs__panel--left {
+  width: 44.84375%;
+  background: var(--dark-green);
+}
+
+.chairs__panel--right {
+  width: 55.15625%;
+  background: var(--light-green);
+}
+
+.chairs__panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* =========================================================
+   6. НАДПИСЬ И ПОДВАЛ
+   ========================================================= */
+
+.slogan {
+  display: flex;
+  align-items: center;
+  aspect-ratio: 640 / 42;
+  overflow: hidden;
+  background: var(--rust);
+  color: var(--cream);
+}
+
+.slogan p {
+  width: 100%;
+  font-size: clamp(14px, 3.125vw, 36px);
+  line-height: 1;
+  letter-spacing: 0.4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.footer {
+  padding: 28px 0;
+  background: var(--cream);
+}
+
+.footer__inner {
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.credits {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.credits p + p {
+  margin-top: 8px;
+}
+
+.footer__school-logo {
+  width: 200px;
+  margin-top: 24px;
+}
+
+/* =========================================================
+   7. ПЛАНШЕТ И КОМПЬЮТЕР
+   От 700px секции повторяют пропорции макета 640px.
+   ========================================================= */
+
+@media (min-width: 700px) {
+  /* Коробки: секция 640 × 313, карточки 174 × 250 */
+  .boxes {
+    padding: 0;
+    aspect-ratio: 640 / 313;
+  }
+
+  .boxes__list {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 5% 4.2%;
+    flex-direction: row;
+    gap: 4.68%;
+  }
+
+  .box-card {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border-radius: 1.875vw;
+  }
+
+  .box-card__image--empty {
+    width: 75%;
+  }
+
+  .box-card__image--open {
+    width: 95%;
+  }
+
+  /* Ширина, а не высота: теперь третья коробка не становится меньше */
+  .box-card__image--full {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Персонажи: секция 640 × 450, карточки 154 × 246 */
+  .neighbours {
+    padding: 13.9% 8.6% 0;
+    aspect-ratio: 640 / 450;
+  }
+
+  .profile-list {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6.4%;
+  }
+
+  .profile {
+    flex: 1;
+    width: auto;
+    max-width: none;
+    height: 68.14%;
+    padding: 1.5625vw;
+    border-radius: 2.5vw;
+  }
+
+  .profile--vasiliy {
+    margin-top: 8.1%;
+  }
+
+  .profile__picture {
+    height: 56.2%;
+    border-radius: 1.875vw;
+  }
+
+  .profile__text {
+    padding: 7% 2% 0;
+  }
+
+  .profile__text h2 {
+    margin-bottom: 0.6vw;
+    font-size: 1.875vw;
+    line-height: 1.05;
+  }
+
+  .profile__text p {
+    font-size: 1.5625vw;
+    line-height: 1.1;
+  }
+
+  /* Подвал: исходное соотношение 640 × 140 */
+  .footer {
+    padding: 0;
+    aspect-ratio: 640 / 140;
+  }
+
+  .footer__inner {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0 2%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+  }
+
+  .credits {
+    font-size: 2.5vw;
+    line-height: 1.2;
+  }
+
+  .credits p + p {
+    margin-top: 0.8vw;
+  }
+
+  .footer__school-logo {
+    width: 31.25%;
+    margin-top: 0;
+  }
+}
