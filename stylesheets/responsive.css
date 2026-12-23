@@ -1,0 +1,143 @@
+/* Планшет */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .page {
+        max-width: none;
+    }
+
+    .section_1 {
+        padding-top: calc(145 * var(--u));
+    }
+
+    .profile p {
+        line-height: 1.22;
+    }
+
+    .section_8 {
+        padding-bottom: calc(38 * var(--u));
+    }
+}
+
+/* Телефон */
+@media (max-width: 600px) {
+    .section_1 {
+        --u: min(0.82px, 0.165vw);
+        height: calc(647 * var(--u));
+        padding-top: calc(145 * var(--u));
+    }
+
+    .hero_triangle_red_left,
+    .hero_triangle_yellow_left,
+    .hero_triangle_red_right,
+    .hero_triangle_yellow_right {
+        max-width: 39%;
+    }
+
+    .section_2 {
+        --u: min(0.64px, 0.13vw);
+        margin-bottom: calc(85 * var(--u));
+    }
+
+    .section_3 {
+        --u: min(1px, 0.25vw);
+        flex-direction: column;
+        gap: calc(32 * var(--u));
+        padding: calc(38 * var(--u)) 0;
+    }
+
+    .section_4 {
+        --u: min(1px, 0.1686vw);
+        height: auto;
+        flex-direction: column;
+    }
+
+    .chair_panel,
+    .wardrobe_panel {
+        width: 100%;
+        flex: none;
+        height: calc(655 * var(--u));
+    }
+
+    .wardrobe {
+        margin-left: 0;
+    }
+
+    .section_5 {
+        --u: min(1px, 0.25vw);
+        height: auto;
+        padding: 0 0 calc(105 * var(--u));
+    }
+
+    .profiles {
+        padding: 0;
+        align-items: center;
+        flex-direction: column;
+        gap: calc(20 * var(--u));
+    }
+
+    .profile_group,
+    .profile_group_green {
+        padding-top: calc(176 * var(--u));
+    }
+
+    .ropes {
+        height: calc(176 * var(--u));
+        overflow: hidden;
+    }
+
+    .profile_triangle_6,
+    .profile_triangle_8,
+    .profile_triangle_9,
+    .profile_triangle_12 {
+        width: calc(100 * var(--u));
+    }
+
+    .profile_triangle_5,
+    .profile_triangle_7,
+    .profile_triangle_10,
+    .profile_triangle_11 {
+        width: calc(150 * var(--u));
+    }
+
+    .profile_triangle_5, .profile_triangle_7 {
+        top: calc(-38 * var(--u));
+    }
+
+    .profile_triangle_10, .profile_triangle_11 {
+        bottom: calc(-40 * var(--u));
+    }
+
+    .section_6 {
+        --u: min(1px, 0.142vw);
+        height: auto;
+        flex-direction: column;
+    }
+
+    .swing_panel,
+    .pair_panel {
+        flex: none;
+        width: 100%;
+        height: calc(574 * var(--u));
+    }
+
+    .swing_panel {
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .section_7 {
+        --u: min(0.8px, 0.18vw);
+    }
+
+    .section_8 {
+        --u: min(0.8px, 0.17vw);
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(40 * var(--u));
+        padding: calc(45 * var(--u)) calc(27 * var(--u));
+    }
+
+    .hse_logo {
+        width: min(80%, calc(390 * var(--u)));
+    }
+}

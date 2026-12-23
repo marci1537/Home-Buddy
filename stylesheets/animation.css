@@ -1,0 +1,489 @@
+/* 1. Анимация логотипа */
+
+.logo {
+    animation: logo_move 6s ease-in-out infinite;
+}
+
+@keyframes logo_move {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+}
+
+/* 2. Анимация столбиков */
+
+.section_2 {
+    overflow: hidden;
+}
+
+.post {
+    animation: post_move 1.3s ease-in-out infinite alternate;
+}
+
+.post:nth-child(even) {
+    animation-direction: alternate-reverse;
+}
+
+@keyframes post_move {
+    from {
+        transform: translateY(calc(16 * var(--u))) scaleY(1.22);
+    }
+    to {
+        transform: translateY(calc(-16 * var(--u))) scaleY(1.22);
+    }
+}
+
+/* 3. Падение первой коробки */
+
+.box_card_1 {
+    overflow: hidden;
+    border-radius: calc(20 * var(--u));
+}
+
+.box_closed {
+    animation: box_fall 5s infinite;
+}
+
+@keyframes box_fall {
+    0% {
+        transform: translateY(calc(-500 * var(--u)));
+        animation-timing-function: ease-in;
+    }
+    25% {
+        transform: translateY(0);
+        animation-timing-function: ease-out;
+    }
+    31% {
+        transform: translateY(calc(-12 * var(--u)));
+        animation-timing-function: ease-in;
+    }
+    38%, 100% {
+        transform: translateY(0);
+    }
+}
+
+/* 4. Открытие второй коробки.
+   0–38%: закрыта, пока первая коробка падает.
+   38–68%: раскрытие створок.
+   68–100%: готовая открытая коробка. */
+
+.box_card_2 {
+    overflow: hidden;
+    border-radius: calc(20 * var(--u));
+}
+
+/* Общий контейнер размером с исходную открытую коробку. */
+.box_opening {
+    position: absolute;
+    left: calc(10 * var(--u));
+    bottom: 0;
+    width: calc(331 * var(--u));
+    height: calc(143 * var(--u));
+}
+
+.box_parts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: box_parts_show 5s infinite;
+}
+
+/* Положение деталей в конечном открытом состоянии. */
+.box_body, .lid_front,
+.lid_left, .lid_right, .box_closed_second {
+    position: absolute;
+}
+
+.box_body {
+    width: calc(243 * var(--u));
+    left: calc(42.78 * var(--u));
+    top: calc(12.71 * var(--u));
+}
+
+
+.lid_left {
+    width: calc(77 * var(--u));
+    top: 0;
+    left: 0;
+    /* Точка сгиба на правой стороне левой створки. */
+    transform-origin: calc(42.88 * var(--u)) calc(25.42 * var(--u));
+    animation: lid_left_open 5s ease-in-out infinite;
+}
+
+.lid_right {
+    width: calc(77 * var(--u));
+    top: 0;
+    left: calc(254.15 * var(--u));
+    /* Точка сгиба на левой стороне правой створки. */
+    transform-origin: calc(31.27 * var(--u)) calc(25.42 * var(--u));
+    animation: lid_right_open 5s ease-in-out infinite;
+}
+
+.lid_front {
+    width: calc(288 * var(--u));
+    left: calc(20.48 * var(--u));
+    top: calc(25.32 * var(--u));
+    transform-origin: center top;
+    animation: lid_front_open 5s ease-in-out infinite;
+}
+
+/* Пока коробка закрыта, виден оригинальный SVG закрытого состояния.
+   Он исчезает во время движения створок. */
+.box_closed_second {
+    width: calc(244 * var(--u));
+    left: calc(42.78 * var(--u));
+    bottom: 0;
+    animation: closed_box_hide 5s infinite;
+}
+
+@keyframes closed_box_hide {
+    0%, 38% { opacity: 1; }
+    42%, 100% { opacity: 0; }
+}
+
+@keyframes box_parts_show {
+    0%, 38% { opacity: 0; }
+    42%, 100% { opacity: 1; }
+}
+
+@keyframes lid_left_open {
+    0%, 40% { transform: rotate3d(0.94, -0.35, 0, 92deg); }
+    58%, 100% { transform: rotate3d(0.94, -0.35, 0, 0deg); }
+}
+
+@keyframes lid_right_open {
+    0%, 42% { transform: rotate3d(0.93, 0.38, 0, -92deg); }
+    60%, 100% { transform: rotate3d(0.93, 0.38, 0, 0deg); }
+}
+
+@keyframes lid_front_open {
+    0%, 39% { transform: rotateX(165deg); }
+    46% { transform: rotateX(90deg); }
+    63%, 100% { transform: rotateX(0deg); }
+}
+
+
+/* Если движение отключено в настройках устройства, оставляем
+   рисунок в статичном открытом состоянии. */
+@media (prefers-reduced-motion: reduce) {
+    .logo, .post, .box_closed,
+    .box_parts, .box_closed_second,
+    .lid_left, .lid_right, .lid_front {
+        animation: none;
+    }
+
+    .box_closed_second {
+        opacity: 0;
+    }
+
+}
+
+/* 5. Общий цикл трёх коробок и вылет стульев. */
+
+.box_closed,
+.box_parts,
+.box_closed_second,
+.lid_left,
+.lid_right,
+.lid_front {
+    animation-duration: 7s;
+}
+
+.box_card_3 {
+    overflow: hidden;
+    border-radius: calc(20 * var(--u));
+}
+
+.box_paralon {
+    transform-origin: 50% 65%;
+    animation: paralon_fly 7s ease-in-out infinite;
+}
+
+@keyframes paralon_fly {
+    0%, 63% {
+        transform: scale(0.1);
+        opacity: 0;
+    }
+    68% { opacity: 1; }
+    79% {
+        transform: scale(1.06) translateY(calc(-8 * var(--u)));
+        opacity: 1;
+    }
+    85%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.box_chair_brown {
+    animation: brown_chair_fly 7s ease-out infinite;
+}
+
+@keyframes brown_chair_fly {
+    0%, 66% {
+        transform: translate(calc(55 * var(--u)), calc(100 * var(--u))) scale(0.4);
+        opacity: 0;
+    }
+    70% { opacity: 1; }
+    83% {
+        transform: translateY(calc(-12 * var(--u))) scale(1);
+    }
+    89%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.box_chair_red {
+    animation: red_chair_fly 7s ease-out infinite;
+}
+
+@keyframes red_chair_fly {
+    0%, 68% {
+        transform: translate(calc(35 * var(--u)), calc(270 * var(--u))) rotate(-20deg) scale(0.4);
+        opacity: 0;
+    }
+    72% { opacity: 1; }
+    85% { transform: translateY(calc(-15 * var(--u))) rotate(5deg); }
+    91%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+.box_chair_yellow {
+    animation: yellow_chair_fly 7s ease-out infinite;
+}
+
+@keyframes yellow_chair_fly {
+    0%, 70% {
+        transform: translate(calc(-85 * var(--u)), calc(215 * var(--u))) rotate(15deg) scale(0.4);
+        opacity: 0;
+    }
+    74% { opacity: 1; }
+    87% { transform: translateY(calc(-12 * var(--u))) rotate(-5deg); }
+    93%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+/* 6. Переключение моделей стульев слева. */
+
+/* Обычный стул и его коричневая версия накладываются друг на друга. */
+.small_chair_item {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.small_chair_base {
+    width: 100%;
+}
+
+.small_chair_active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+/* Все четыре большие модели стульев занимают одно и то же место в центре. */
+.big_chairs {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: calc(332 * var(--u));
+    flex-shrink: 0;
+}
+
+.big_chair {
+    grid-area: 1 / 1;
+    height: auto;
+}
+
+.big_chair_1 { width: calc(222 * var(--u)); }
+.big_chair_2 { width: calc(246 * var(--u)); }
+.big_chair_3 { width: calc(149 * var(--u)); }
+.big_chair_4 { width: calc(189 * var(--u)); }
+
+/* Одинаковая анимация для большого стула и его двух маленьких копий. */
+.chair_step {
+    opacity: 0;
+    animation: chair_switch 8s linear infinite;
+}
+
+.chair_step_1 { animation-delay: 0s; }
+.chair_step_2 { animation-delay: 2s; }
+.chair_step_3 { animation-delay: 4s; }
+.chair_step_4 { animation-delay: 6s; }
+
+@keyframes chair_switch {
+    0% { opacity: 0; }
+    3%, 22% { opacity: 1; }
+    25%, 100% { opacity: 0; }
+}
+
+/* Статичное состояние, если системные анимации отключены. */
+@media (prefers-reduced-motion: reduce) {
+    .box_paralon, .box_chair_brown,
+    .box_chair_red, .box_chair_yellow, .chair_step {
+        animation: none;
+    }
+
+    .chair_step_3 {
+        opacity: 1;
+    }
+}
+
+/* 7. Спрайтовая анимация шкафа */
+
+.wardrobe_sprite {
+    width: calc(514 * var(--u));
+    height: calc(487 * var(--u));
+    background-image: url("../images/wardrobe-sprite.svg");
+    background-repeat: no-repeat;
+    background-size: calc(6168 * var(--u)) calc(487 * var(--u));
+    animation: wardrobe_frames 6s steps(11, end) infinite;
+}
+
+@keyframes wardrobe_frames {
+    /* Закрытое состояние — первый кадр. */
+    0%, 15%, 95%, 100% {
+        background-position: 0 0;
+    }
+
+    /* Открытое состояние — двенадцатый кадр. */
+    40%, 72% {
+        background-position: calc(-5654 * var(--u)) 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wardrobe_sprite {
+        animation: none;
+        background-position: calc(-5654 * var(--u)) 0;
+    }
+}
+
+
+/* 8. Движение анкет стульев */
+
+.profile {
+    animation: profile_move 2.6s ease-in-out infinite alternate;
+}
+
+.profile_green {
+    animation-direction: alternate-reverse;
+}
+
+@keyframes profile_move {
+    from { transform: translateY(calc(18 * var(--u))); }
+    to { transform: translateY(calc(-18 * var(--u))); }
+}
+
+/* Верхний конец каждой верёвки остаётся на месте. */
+.rope {
+    transform-origin: center top;
+    animation: rope_move 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes rope_move {
+    from { transform: scaleY(1.115); }
+    to { transform: scaleY(0.91); }
+}
+
+.profile_group_green .rope {
+    animation: rope_green_move 2.6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes rope_green_move {
+    from { transform: scaleY(1.075); }
+    to { transform: scaleY(0.94); }
+}
+
+@media (max-width: 600px) {
+    .ropes {
+        height: auto;
+        overflow: visible;
+    }
+}
+
+
+/* 9. Анимация качелей */
+
+.swing_panel {
+    overflow: hidden;
+}
+
+.chair_on_wings {
+    transform-origin: center top;
+    animation: swing_move 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes swing_move {
+    from { transform: translateY(calc(-24 * var(--u))) rotate(-5deg); }
+    to { transform: translateY(calc(-24 * var(--u))) rotate(5deg); }
+}
+
+
+/* 10. Смена сплошной заливки и пунктира */
+
+.chair_pair_green {
+    width: calc(343 * var(--u));
+    left: calc(325.5 * var(--u));
+    top: calc(46.5 * var(--u));
+}
+
+.chair_pair_red_dotted {
+    width: calc(386 * var(--u));
+    left: calc(49.5 * var(--u));
+    top: calc(100 * var(--u));
+}
+
+/* Обе пары стульев меняются одновременно, не двигаясь с места. */
+.pair_original {
+    animation: pair_original_move 6s ease-in-out infinite;
+}
+
+.pair_changed {
+    opacity: 0;
+    animation: pair_changed_move 6s ease-in-out infinite;
+}
+
+@keyframes pair_original_move {
+    0%, 25%, 85%, 100% { opacity: 1; }
+    40%, 70% { opacity: 0; }
+}
+
+@keyframes pair_changed_move {
+    0%, 25%, 85%, 100% { opacity: 0; }
+    40%, 70% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile, .rope, .profile_group_green .rope,
+    .chair_on_wings, .pair_original, .pair_changed {
+        animation: none;
+    }
+
+    .pair_original { opacity: 1; }
+    .pair_changed { opacity: 0; }
+}
+
+
+/* 11. Бесконечная бегущая строка */
+
+.ticker {
+    animation: ticker_move 18s linear infinite;
+}
+
+@keyframes ticker_move {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Когда анимации отключены в настройках устройства, текст стоит на месте. */
+@media (prefers-reduced-motion: reduce) {
+    .ticker {
+        animation: none;
+    }
+}
