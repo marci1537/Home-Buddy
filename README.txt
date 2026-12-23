@@ -4,7 +4,7 @@ Home Buddy — сайт сервиса знакомств для мебели. �
 
 ## Ссылка на сайт
 
-[Вставить ссылку на GitHub Pages]
+[https://marci1537.github.io/Home-Buddy/]
 
 ## Скриншот
 
